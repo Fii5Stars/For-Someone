@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! ✨</title>
+  <meta name="description" content="Ucapan selamat ulang tahun spesial bernuansa pink penuh kehangatan dan kejutan interaktif.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Intro Gift / Envelope Gate -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-card">
+      <div class="ribbon-bow" aria-hidden="true">
+        <svg viewBox="0 0 120 72" width="96" height="58" fill="none">
+          <path d="M58 36C44 16 18 10 14 26C11 38 30 46 56 38" fill="#F9A8D4" stroke="#DB2777" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M62 36C76 16 102 10 106 26C109 38 90 46 64 38" fill="#F9A8D4" stroke="#DB2777" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M54 40L36 66L49 60L57 42" fill="#F472B6" stroke="#DB2777" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M66 40L84 66L71 60L63 42" fill="#F472B6" stroke="#DB2777" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="60" cy="37" r="9" fill="#EC4899" stroke="#BE185D" stroke-width="2.5"/>
+          <circle cx="57" cy="34" r="2.2" fill="#FCE7F3"/>
+        </svg>
+      </div>
+
+      <span class="intro-tag">Special Delivery • For You</span>
+      <h1 id="intro-title" class="intro-title">Selamat Ulang Tahun Siti Aliah</h1>
+      <p class="intro-desc">
+        Gua siapin kejutan kecil bernuansa manis khusus buat
+        <strong id="intro-recipient">lu yang paling spesial</strong> hari ini.
+      </p>
+
+      <button id="open-gift-btn" class="btn btn-primary btn-glow" type="button">
+        <span>Buka Kejutannya</span>
+        <span aria-hidden="true">✨</span>
+      </button>
+
+      <p class="intro-hint">Klik tombol di atas buat buka surat &amp; nyalain musik lembutnya</p>
+    </div>
+  </div>
+
+  <!-- Top Floating Controls -->
+  <header id="top-bar" class="top-bar is-hidden">
+    <div class="top-bar-inner">
+      <a href="#hero" class="brand-pill">
+        <span aria-hidden="true">🌸</span>
+        <span>Happy Birthday</span>
+      </a>
+      <div class="top-actions">
+        <button id="music-toggle" class="icon-pill" type="button" aria-pressed="false" aria-label="Putar atau jeda musik ulang tahun">
+          <span id="music-icon" aria-hidden="true">🎵</span>
+          <span id="music-label">Musik</span>
+        </button>
+        <button id="confetti-btn" class="icon-pill icon-pill-accent" type="button">
+          <span aria-hidden="true">🎉</span>
+          <span>Konfeti</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Birthday Page -->
+  <main id="main-content" class="main-content is-locked">
+    <!-- Hero Section -->
+    <section id="hero" class="section hero-section">
+      <div class="container hero-container">
+        <div class="hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 180 40" width="160" height="36" fill="none">
+            <path d="M12 20H66" stroke="#F472B6" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+            <path d="M114 20H168" stroke="#F472B6" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+            <path d="M90 8C92.5 14 96 17.5 102 20C96 22.5 92.5 26 90 32C87.5 26 84 22.5 78 20C84 17.5 87.5 14 90 8Z" fill="#EC4899" opacity="0.85"/>
+          </svg>
+        </div>
+
+        <span id="hero-badge" class="eyebrow-pill">✨ Hari Paling Spesial</span>
+
+        <h1 class="hero-title">
+          <span class="hero-title-top">Happy Birthday,</span>
+          <span id="recipient-name" class="recipient-script">Bayi Gede</span>
+        </h1>
+
+        <p id="hero-subtitle" class="hero-subtitle">
+          Semoga hari ini seindah senyum lu, sehangat tawa lu yang aneh tapi tulus, dan jadi awal dari babak baru yang penuh kebahagiaan serta hal-hal baik yang lu impikan.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#cake-section" class="btn btn-primary">
+            <span>Tiup Lilin Kue</span>
+            <span aria-hidden="true">🎂</span>
+          </a>
+          <a href="#letter-section" class="btn btn-secondary">
+            <span>Baca Surat Buat Lu</span>
+            <span aria-hidden="true">💌</span>
+          </a>
+        </div>
+
+        <div class="hero-highlights" aria-label="Sorotan hari ulang tahun">
+          <div class="highlight-chip">
+            <span aria-hidden="true">🌷</span>
+            <span>Penuh Cinta</span>
+          </div>
+          <div class="highlight-chip">
+            <span aria-hidden="true">👑</span>
+            <span>Queen of the Day</span>
+          </div>
+          <div class="highlight-chip">
+            <span aria-hidden="true">✨</span>
+            <span>Make a Wish</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cake & Candle Section -->
+    <section id="cake-section" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Make a Wish</span>
+          <h2 class="section-title">Kue &amp; Lilin Harapan</h2>
+          <p class="section-subtitle">
+            Pejamin mata bentar, panjatin doa terbaik lu, terus klik tiap lilin atau pencet tombol tiup di bawah!
+          </p>
+        </div>
+
+        <div class="cake-stage card-glass">
+          <!-- Interactive Cake + Candles -->
+          <div class="cake-scene">
+            <div class="candles-row" role="group" aria-label="Lima lilin ulang tahun interaktif">
+              <button class="candle" type="button" data-lit="true" aria-label="Tiup lilin ke-1">
+                <span class="flame" aria-hidden="true"></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+                <span class="candle-body candle-pink-1" aria-hidden="true"></span>
+              </button>
+              <button class="candle" type="button" data-lit="true" aria-label="Tiup lilin ke-2">
+                <span class="flame" aria-hidden="true"></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+                <span class="candle-body candle-pink-2" aria-hidden="true"></span>
+              </button>
+              <button class="candle" type="button" data-lit="true" aria-label="Tiup lilin ke-3">
+                <span class="flame" aria-hidden="true"></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+                <span class="candle-body candle-pink-3" aria-hidden="true"></span>
+              </button>
+              <button class="candle" type="button" data-lit="true" aria-label="Tiup lilin ke-4">
+                <span class="flame" aria-hidden="true"></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+                <span class="candle-body candle-pink-2" aria-hidden="true"></span>
+              </button>
+              <button class="candle" type="button" data-lit="true" aria-label="Tiup lilin ke-5">
+                <span class="flame" aria-hidden="true"></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+                <span class="candle-body candle-pink-1" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <!-- Handcrafted Pink Strawberry Cream Cake SVG -->
+            <svg class="cake-svg" viewBox="0 0 360 230" fill="none" aria-hidden="true">
+              <!-- Soft shadow -->
+              <ellipse cx="180" cy="214" rx="135" ry="12" fill="#FBCFE8" opacity="0.65"/>
+
+              <!-- Porcelain Cake Stand -->
+              <path d="M150 186H210L220 207C222 211 218 214 214 214H146C142 214 138 211 140 207L150 186Z" fill="#FFF1F2" stroke="#F9A8D4" stroke-width="2.5"/>
+              <rect x="46" y="176" width="268" height="14" rx="7" fill="#FFFFFF" stroke="#F9A8D4" stroke-width="2.5"/>
+
+              <!-- Bottom Tier -->
+              <rect x="66" y="112" width="228" height="64" rx="18" fill="#FBCFE8" stroke="#EC4899" stroke-width="2.5"/>
+              <!-- Bottom Tier Ribbon Band -->
+              <rect x="66" y="152" width="228" height="14" rx="4" fill="#F472B6" opacity="0.55"/>
+              <!-- Bottom Tier Frosting Drips -->
+              <path d="M66 122C66 112 74 112 84 112H276C286 112 294 112 294 122V128C294 136 284 136 280 128C276 121 268 121 264 131C260 142 248 142 244 130C240 121 230 121 226 129C222 138 210 138 206 128C202 120 192 120 188 133C184 146 172 146 168 132C164 121 154 121 150 130C146 139 134 139 130 129C126 121 116 121 112 132C108 142 96 142 92 130C88 122 76 123 72 130C68 136 66 134 66 128V122Z" fill="#FFF5F8"/>
+
+              <!-- Top Tier -->
+              <rect x="96" y="54" width="168" height="58" rx="16" fill="#F9A8D4" stroke="#EC4899" stroke-width="2.5"/>
+              <!-- Top Tier Berry Drip Frosting -->
+              <path d="M96 64C96 54 104 54 114 54H246C256 54 264 54 264 64V72C264 81 254 81 250 72C246 64 236 64 232 76C228 87 216 87 212 74C208 64 198 64 194 73C190 83 178 83 174 73C170 64 160 64 156 77C152 90 140 90 136 75C132 64 122 64 118 74C114 83 102 83 96 74V64Z" fill="#FFF8FA"/>
+
+              <!-- Whipped Cream Piping Pearls -->
+              <circle cx="108" cy="54" r="6" fill="#FFFFFF" stroke="#F472B6" stroke-width="1.5"/>
+              <circle cx="132" cy="54" r="6" fill="#FFFFFF" stroke="#F472B6" stroke-width="1.5"/>
+              <circle cx="156" cy="54" r="6" fill="#FFFFFF" stroke="#F472B6" stroke-width="1.5"/>
+              <circle cx="180" cy="54" r="6" fill="#FFFFFF" stroke="#F472B6" stroke-width="1.5"/>
+              <circle cx="204" cy="54" r="6" fill="#FFFFFF" stroke="#F472B6" stroke-width="1.5"/>
+              <circle cx="228" cy="54" r="6" fill="#FFFFFF" stroke="#F472B6" stroke-width="1.5"/>
+              <circle cx="252" cy="54" r="6" fill="#FFFFFF" stroke="#F472B6" stroke-width="1.5"/>
+
+              <!-- Cute Strawberries on Cake -->
+              <path d="M118 48C118 41 124 38 128 43C132 38 138 41 138 48C138 54 128 59 128 59C128 59 118 54 118 48Z" fill="#FB7185" stroke="#E11D48" stroke-width="1.5"/>
+              <path d="M222 48C222 41 228 38 232 43C236 38 242 41 242 48C242 54 232 59 232 59C232 59 222 54 222 48Z" fill="#FB7185" stroke="#E11D48" stroke-width="1.5"/>
+
+              <!-- Heart Centerpiece on Bottom Tier -->
+              <path d="M180 151C180 151 167 142 167 134C167 129.5 170.5 126.5 174.5 126.5C177 126.5 179 128 180 130C181 128 183 126.5 185.5 126.5C189.5 126.5 193 129.5 193 134C193 142 180 151 180 151Z" fill="#EC4899"/>
+
+              <!-- Decorative Sprinkles -->
+              <circle cx="115" cy="96" r="2.5" fill="#EC4899"/>
+              <circle cx="152" cy="100" r="2.5" fill="#FDE047"/>
+              <circle cx="206" cy="98" r="2.5" fill="#EC4899"/>
+              <circle cx="242" cy="94" r="2.5" fill="#FFFFFF"/>
+              <circle cx="98" cy="144" r="2.8" fill="#EC4899"/>
+              <circle cx="136" cy="146" r="2.8" fill="#FFFFFF"/>
+              <circle cx="222" cy="144" r="2.8" fill="#FDE047"/>
+              <circle cx="262" cy="145" r="2.8" fill="#EC4899"/>
+            </svg>
+          </div>
+
+          <p id="candle-status" class="candle-status" aria-live="polite">
+            5 lilin masih menyala — buat harapan terbaik buat lu dulu ya ✨
+          </p>
+
+          <div class="cake-controls">
+            <button id="blow-all-btn" class="btn btn-primary" type="button">
+              <span>Tiup Semua Lilin</span>
+              <span aria-hidden="true">🌬️</span>
+            </button>
+            <button id="mic-blow-btn" class="btn btn-secondary" type="button">
+              <span>Tiup Pakai Mic</span>
+              <span aria-hidden="true">🎤</span>
+            </button>
+            <button id="relight-btn" class="btn btn-ghost is-hidden" type="button">
+              <span>Nyalakan Lagi</span>
+              <span aria-hidden="true">🕯️</span>
+            </button>
+          </div>
+
+          <!-- Make a Wish Interactive Box -->
+          <div id="wish-card" class="wish-card is-waiting">
+            <div class="wish-header">
+              <span class="wish-badge" id="wish-badge">🔒 Tiup semua lilin dulu buat ngirim harapan lu</span>
+              <h3>Kotak Harapan Ulang Tahun</h3>
+            </div>
+            <form id="wish-form" class="wish-form">
+              <label for="wish-input" class="sr-only">Tulis harapan ulang tahun lu</label>
+              <input
+                id="wish-input"
+                type="text"
+                maxlength="140"
+                placeholder="Tulis satu harapan terbaik lu di tahun ini..."
+                autocomplete="off"
+              >
+              <button id="send-wish-btn" class="btn btn-primary" type="submit">
+                <span>Kirim ke Langit</span>
+                <span aria-hidden="true">✨</span>
+              </button>
+            </form>
+            <div id="wish-sky" class="wish-sky" aria-hidden="true"></div>
+            <p id="wish-affirmation" class="wish-affirmation is-hidden" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heartfelt Letter Section -->
+    <section id="letter-section" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Heartfelt Note</span>
+          <h2 class="section-title">Sepucuk Surat Buat Lu</h2>
+          <p class="section-subtitle">
+            Sedikit rangkaian kata manis dari gua di hari bertambahnya usia lu.
+          </p>
+        </div>
+
+        <article class="letter-card">
+          <div class="letter-top-meta">
+            <span id="letter-date" class="letter-date">Hari Istimewa</span>
+            <span class="letter-seal" aria-hidden="true">💌</span>
+          </div>
+
+          <h3 class="letter-salutation">
+            Hai, <span id="letter-to">Bayi Gede</span> yang Nyebelin,
+          </h3>
+
+          <div id="letter-body" class="letter-body">
+            <p>
+              Selamat ulang tahun! Hari ini bukan sekadar penanda bertambahnya usia, tapi juga perayaan buat semua langkah hebat, tawa, dan ketulusan yang udah lu bagi ke dunia ini.
+            </p>
+            <p>
+              Makasih banget udah jadi pribadi yang hangat, kuat, lucu, dan nenangin. Semoga di usia yang ke-18 ini, setiap lelah lu diganti sama kebahagiaan, setiap doa lu nemuin jalannya, dan hati lu selalu dipeluk rasa syukur serta ketenangan.
+            </p>
+            <p>
+              Tetaplah bersinar dengan cara lu sendiri, jangan pernah ragu melangkah ke hal-hal indah yang emang pantas lu dapetin. Semoga tahun ini jadi salah satu bab paling manis dalam hidup elu sih! 🌸
+            </p>
+          </div>
+
+          <div class="letter-signoff">
+            <span class="signoff-label">Dengan doa terbaik dari gua,</span>
+            <span id="sender-name" class="signature-script">Dari Psikolog Lu yang ada Disekolah, Tau lah siapa siapanya mah 😉🤭 💕</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sweet Flip Cards Section -->
+    <section id="moments-section" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Little Reminders</span>
+          <h2 class="section-title">Hal-Hal Tentang Diri Lu yang Gua tau. Dibaca ya!</h2>
+          <p class="section-subtitle">
+            Klik tiap kartu di bawah ini buat buka hal hal yang gua tau tentang diri lu 🌸
+          </p>
+        </div>
+
+        <div class="flip-grid">
+          <button class="flip-card" type="button" aria-pressed="false">
+            <span class="flip-card-inner">
+              <span class="flip-face flip-front">
+                <span class="flip-emoji" aria-hidden="true">🌷</span>
+                <span class="flip-label">Senyuman lu</span>
+                <span class="flip-tap">Klik buat buka ✨</span>
+              </span>
+              <span class="flip-face flip-back">
+                <span class="flip-back-title">Selalu Lucu</span>
+                <span class="flip-back-text">Senyum lu selalu punya cara ajaib buat bikin hari yang biasa aja jadi kerasa jauh lebih cerah dan penuh warna (anjay Kelazz ngga kata kata gua? wkwkwk).</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="flip-card" type="button" aria-pressed="false">
+            <span class="flip-card-inner">
+              <span class="flip-face flip-front">
+                <span class="flip-emoji" aria-hidden="true">🦋</span>
+                <span class="flip-label">Ketulusan lu</span>
+                <span class="flip-tap">Klik buat buka ✨</span>
+              </span>
+              <span class="flip-face flip-back">
+                <span class="flip-back-title">Hati yang Lembut</span>
+                <span class="flip-back-text">Sikap lu yang peduli dan tulus bikin siapa aja yang deket sama lu ngerasa nyaman, dihargain, dan jujur gua beruntung bisa kenal lu wkwkwk.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="flip-card" type="button" aria-pressed="false">
+            <span class="flip-card-inner">
+              <span class="flip-face flip-front">
+                <span class="flip-emoji" aria-hidden="true">👑</span>
+                <span class="flip-label">Ketangguhan lu</span>
+                <span class="flip-tap">Klik buat buka ✨</span>
+              </span>
+              <span class="flip-face flip-back">
+                <span class="flip-back-title">Lu Hebat Banget!</span>
+                <span class="flip-back-text">Hebat sih lu udah bertahan dan terus tumbuh ngelewatin banyak hal dari hari lu lahir sampai detik ini. Im proud of U Aliah! atau bisa gua sebut Bayi Gede wkwkwk.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="flip-card" type="button" aria-pressed="false">
+            <span class="flip-card-inner">
+              <span class="flip-face flip-front">
+                <span class="flip-emoji" aria-hidden="true">🎀</span>
+                <span class="flip-label">Tahun Baru Lu</span>
+                <span class="flip-tap">Klik buat buka ✨</span>
+              </span>
+              <span class="flip-face flip-back">
+                <span class="flip-back-title">Penuh Hal Baik</span>
+                <span class="flip-back-text">Semoga rezeki lu lancar, kesehatan lu selalu terjaga, dan makin banyak alasan buat lu ketawa bahagia sepanjang tahun ini.</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finale Footer -->
+    <footer class="site-footer reveal">
+      <div class="container footer-card card-glass">
+        <p class="footer-wish">
+          Sekali lagi, selamat ulang tahun ya! Siti Aliah atau Bayi Gede Semoga kebahagiaan selalu nemenin lu hari ini dan seterusnya ya wkwkwk. 🌸✨
+        </p>
+        <div class="footer-actions">
+          <button id="finale-confetti-btn" class="btn btn-primary" type="button">
+            <span>Rayakan Lagi!</span>
+            <span aria-hidden="true">🥳</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
